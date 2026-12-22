@@ -12,6 +12,7 @@ import {
   clickSendConfig,
   cmTelecomConfig,
   eazySmsConfig,
+  farazSmsConfig,
   firetextConfig,
   fortySixElksConfig,
   genericSmsConfig,
@@ -358,5 +359,13 @@ export const smsProviders: IProviderConfig[] = [
     credentials: ruachSmsConfig,
     docReference: `https://docs.novu.co/platform/integrations/sms/ruach-sms${UTM_CAMPAIGN_QUERY_PARAM}`,
     logoFileName: { light: 'ruach-sms.svg', dark: 'ruach-sms.svg' },
+  },
+  {
+    id: SmsProviderIdEnum.FarazSms,
+    displayName: 'Faraz SMS',
+    channel: ChannelTypeEnum.SMS,
+    credentials: farazSmsConfig,
+    docReference: `https://docs.novu.co/platform/integrations/sms/farazsms${UTM_CAMPAIGN_QUERY_PARAM}`,
+    logoFileName: { light: 'farazsms.svg', dark: 'farazsms.svg' },
   },
 ];

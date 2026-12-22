@@ -313,6 +313,7 @@
                   "platform/integrations/sms/imedia",
                   "platform/integrations/sms/eazy",
                   "platform/integrations/sms/ruach-sms",
+                  "platform/integrations/sms/farazsms",
                   "platform/integrations/sms/sms-webhook"
                 ]
               },

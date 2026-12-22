@@ -1,0 +1,29 @@
+---
+title: "Faraz SMS Integration with Novu"
+sidebarTitle: "Faraz SMS"
+description: "Connect Faraz SMS to Novu to send SMS notifications through workflows. Store your Faraz SMS API key and sender line in the Novu dashboard."
+---
+
+You can use [Faraz SMS](https://docs.farazsms.com) to send SMS messages through Novu.
+
+## Getting started
+
+1. Create or log in to your Faraz SMS account.
+2. Copy your **API Key** from the Faraz SMS web-service settings.
+3. Confirm the sender line number Faraz SMS allows for your traffic.
+
+## Creating a Faraz SMS integration with Novu
+
+1. Visit the [Integrations](https://dashboard.novu.co/integrations?utm_campaign=docs-sms-farazsms) page on Novu.
+2. Click **Add provider**.
+3. Select **Faraz SMS** under the SMS section.
+4. Enter your:
+   - **API Key**
+   - **From** (approved sender line number)
+   - **Base URL** (optional; defaults to `https://api.iranpayamak.com`)
+5. Confirm **Active Integration** is on. New integrations start active by default.
+6. Click **Create Integration**.
+
+You can now send SMS notifications with Faraz SMS through Novu.
+
+To send a pattern (template) message, pass `patternCode` and optional `attributes` in the SMS `customData` overrides.

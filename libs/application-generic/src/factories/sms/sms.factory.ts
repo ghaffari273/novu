@@ -11,6 +11,7 @@ import {
   ClicksendSmsHandler,
   CmTelecomHandler,
   EazySmsHandler,
+  FarazSmsHandler,
   FiretextSmsHandler,
   FortySixElksHandler,
   GenericSmsHandler,
@@ -83,6 +84,7 @@ export class SmsFactory implements ISmsFactory {
     new ISendProSmsHandler(),
     new CmTelecomHandler(),
     new RuachSmsHandler(),
+    new FarazSmsHandler(),
   ];
 
   getHandler(integration: Pick<IntegrationEntity, 'credentials' | 'channel' | 'providerId' | 'configurations'>) {

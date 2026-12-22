@@ -117,6 +117,7 @@ export const PROVIDER_KEY_PAGES = {
     label: 'CM.com product token',
   },
   [SmsProviderIdEnum.RuachSms]: { url: 'https://docs.ruach.ng/' },
+  [SmsProviderIdEnum.FarazSms]: { url: 'https://docs.farazsms.com', label: 'Faraz SMS API docs' },
 
   // Chat
   [ChatProviderIdEnum.Slack]: { url: 'https://api.slack.com/apps', label: 'Slack apps' },

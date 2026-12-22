@@ -64,6 +64,60 @@ async function assertSafeWebhookDestinations(providerId: string, credentials: IC
   }
 }
 
+function assertSafeProviderBaseUrls(providerId: string, credentials: ICredentials): void {
+  if (providerId === EmailProviderIdEnum.Infobip) {
+    resolveSafeInfobipBaseUrl(credentials.baseUrl);
+  }
+
+  if (providerId === EmailProviderIdEnum.Braze) {
+    resolveSafeProviderUrl(credentials.apiURL, {
+      blockedPrefix: 'Braze API URL blocked',
+      isHostnameAllowed: (hostname) => /^rest\.[a-z0-9-]+\.braze\.(com|eu)$/.test(hostname),
+      requireHttps: true,
+    });
+  }
+
+  if (providerId === EmailProviderIdEnum.Mailgun) {
+    resolveSafeProviderUrl(credentials.baseUrl || 'https://api.mailgun.net', {
+      allowedHostnames: ['api.mailgun.net', 'api.eu.mailgun.net'],
+      blockedPrefix: 'Mailgun base URL blocked',
+      requireHttps: true,
+    });
+  }
+
+  if (providerId === SmsProviderIdEnum.SmsCentral) {
+    resolveSafeProviderUrl(credentials.baseUrl || 'https://my.smscentral.com.au/api/v3.2', {
+      blockedPrefix: 'SMS Central base URL blocked',
+    });
+  }
+
+  if (providerId === SmsProviderIdEnum.Mobishastra) {
+    resolveSafeProviderUrl(credentials.baseUrl, {
+      blockedPrefix: 'Mobishastra base URL blocked',
+    });
+  }
+
+  if (providerId === SmsProviderIdEnum.FarazSms) {
+    resolveSafeProviderUrl(credentials.baseUrl || 'https://api.iranpayamak.com', {
+      blockedPrefix: 'Faraz SMS base URL blocked',
+    });
+  }
+
+  if (providerId === SmsProviderIdEnum.Kannel) {
+    resolveSafeProviderUrl(`http://${credentials.host}:${credentials.port}/cgi-bin`, {
+      blockedPrefix: 'Kannel host blocked',
+    });
+  }
+
+  if (providerId === PushProviderIdEnum.AppIO) {
+    resolveSafeProviderUrl(credentials.AppIOBaseUrl || 'https://api.io.italia.it/api/v1', {
+      allowedHostnames: ['api.io.italia.it'],
+      blockedPrefix: 'AppIO base URL blocked',
+      requireHttps: true,
+    });
+  }
+}
+
 /** SES with SMTP credentials needs both of them, and sends only to AWS's own SMTP endpoints. */
 function assertValidSesSmtpCredentials(credentials: ICredentials): void {
   if (credentials.authMethod !== 'smtp') {
@@ -116,51 +170,7 @@ export async function validateOutboundIntegrationCredentials(
       assertValidSesSmtpCredentials(credentials);
     }
 
-    if (providerId === EmailProviderIdEnum.Infobip) {
-      resolveSafeInfobipBaseUrl(credentials.baseUrl);
-    }
-
-    if (providerId === EmailProviderIdEnum.Braze) {
-      resolveSafeProviderUrl(credentials.apiURL, {
-        blockedPrefix: 'Braze API URL blocked',
-        isHostnameAllowed: (hostname) => /^rest\.[a-z0-9-]+\.braze\.(com|eu)$/.test(hostname),
-        requireHttps: true,
-      });
-    }
-
-    if (providerId === EmailProviderIdEnum.Mailgun) {
-      resolveSafeProviderUrl(credentials.baseUrl || 'https://api.mailgun.net', {
-        allowedHostnames: ['api.mailgun.net', 'api.eu.mailgun.net'],
-        blockedPrefix: 'Mailgun base URL blocked',
-        requireHttps: true,
-      });
-    }
-
-    if (providerId === SmsProviderIdEnum.SmsCentral) {
-      resolveSafeProviderUrl(credentials.baseUrl || 'https://my.smscentral.com.au/api/v3.2', {
-        blockedPrefix: 'SMS Central base URL blocked',
-      });
-    }
-
-    if (providerId === SmsProviderIdEnum.Mobishastra) {
-      resolveSafeProviderUrl(credentials.baseUrl, {
-        blockedPrefix: 'Mobishastra base URL blocked',
-      });
-    }
-
-    if (providerId === SmsProviderIdEnum.Kannel) {
-      resolveSafeProviderUrl(`http://${credentials.host}:${credentials.port}/cgi-bin`, {
-        blockedPrefix: 'Kannel host blocked',
-      });
-    }
-
-    if (providerId === PushProviderIdEnum.AppIO) {
-      resolveSafeProviderUrl(credentials.AppIOBaseUrl || 'https://api.io.italia.it/api/v1', {
-        allowedHostnames: ['api.io.italia.it'],
-        blockedPrefix: 'AppIO base URL blocked',
-        requireHttps: true,
-      });
-    }
+    assertSafeProviderBaseUrls(providerId, credentials);
   } catch (error) {
     if (error instanceof Error) {
       throw new BadRequestException(error.message);
