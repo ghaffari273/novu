@@ -164,6 +164,7 @@ describe('validateOutboundIntegrationCredentials', () => {
     [EmailProviderIdEnum.Mailgun, { baseUrl: 'http://127.0.0.1:3000' }],
     [SmsProviderIdEnum.SmsCentral, { baseUrl: 'http://127.0.0.1:3000' }],
     [SmsProviderIdEnum.Mobishastra, { baseUrl: 'http://127.0.0.1:3000' }],
+    [SmsProviderIdEnum.FarazSms, { baseUrl: 'http://127.0.0.1:3000' }],
     [SmsProviderIdEnum.Kannel, { host: '127.0.0.1', port: '3000' }],
     [PushProviderIdEnum.AppIO, { AppIOBaseUrl: 'http://127.0.0.1:3000' }],
   ] as const;

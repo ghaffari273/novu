@@ -9,6 +9,7 @@ export * from './clickatell/clickatell.provider';
 export * from './clicksend/clicksend.provider';
 export * from './cm-telecom/cm-telecom.provider';
 export * from './eazy-sms/eazy-sms.provider';
+export * from './farazsms/farazsms.provider';
 export * from './firetext/firetext.provider';
 export * from './forty-six-elks/forty-six-elks.provider';
 export * from './generic-sms/generic-sms.provider';

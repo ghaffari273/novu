@@ -1677,6 +1677,24 @@ export const ruachSmsConfig: IConfigCredential[] = [
   ...smsConfigBase,
 ];
 
+export const farazSmsConfig: IConfigCredential[] = [
+  {
+    key: CredentialsKeyEnum.ApiKey,
+    displayName: 'API Key',
+    description: 'Your Faraz SMS API key',
+    type: 'string',
+    required: true,
+  },
+  {
+    key: CredentialsKeyEnum.BaseUrl,
+    displayName: 'Base URL',
+    description: 'Optional Faraz SMS API base URL. Defaults to https://api.iranpayamak.com',
+    type: 'string',
+    required: false,
+  },
+  ...smsConfigBase,
+];
+
 export const telegramConfig: IConfigCredential[] = [
   {
     key: CredentialsKeyEnum.ApiToken,

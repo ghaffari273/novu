@@ -164,6 +164,7 @@ export enum SmsProviderIdEnum {
   Sinch = 'sinch',
   ISendProSms = 'isendpro-sms',
   RuachSms = 'ruach-sms',
+  FarazSms = 'farazsms',
 }
 
 export enum ChatProviderIdEnum {
